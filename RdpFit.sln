@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30114.105
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{DB78B7A3-55F5-48CF-B065-6DFCDC88658C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RdpFit", "src\RdpFit\RdpFit.csproj", "{55EC39DA-21D3-4B6A-95B7-E83D15F86AE0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{55EC39DA-21D3-4B6A-95B7-E83D15F86AE0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55EC39DA-21D3-4B6A-95B7-E83D15F86AE0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55EC39DA-21D3-4B6A-95B7-E83D15F86AE0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55EC39DA-21D3-4B6A-95B7-E83D15F86AE0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{55EC39DA-21D3-4B6A-95B7-E83D15F86AE0} = {DB78B7A3-55F5-48CF-B065-6DFCDC88658C}
+	EndGlobalSection
+EndGlobal
