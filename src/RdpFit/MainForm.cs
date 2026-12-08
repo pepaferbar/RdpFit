@@ -13,6 +13,7 @@ internal sealed class MainForm : Form
 {
     private const int MinSessionSize = 200;
     private const int MaxSessionSize = 8192;
+    private const int CaptionHeightReduction = 4;
 
     private readonly Profile _profile;
     private readonly string? _password;
@@ -119,6 +120,8 @@ internal sealed class MainForm : Form
                 base.WndProc(ref m);
                 var after = Marshal.PtrToStructure<Native.NCCALCSIZE_PARAMS>(m.LParam);
                 after.rgrc0.Left = before.rgrc0.Left;
+                after.rgrc0.Top = Math.Max(before.rgrc0.Top,
+                    after.rgrc0.Top - (int)Math.Round(CaptionHeightReduction * CurrentDpi() / 96.0));
                 after.rgrc0.Right = before.rgrc0.Right;
                 after.rgrc0.Bottom = before.rgrc0.Bottom;
                 Marshal.StructureToPtr(after, m.LParam, false);
