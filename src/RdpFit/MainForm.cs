@@ -56,6 +56,9 @@ internal sealed class MainForm : Form
         Controls.Add(_rdp);
         ((System.ComponentModel.ISupportInitialize)_rdp).EndInit();
 
+        // Added after the docked RDP control so it docks first and sits between the caption and the session.
+        Controls.Add(new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Color.Silver });
+
         _rdp.OnConnected += (_, _) => _connected = true;
         _rdp.OnLoginComplete += (_, _) => { _loggedIn = true; _sessionSize = Size.Empty; ScheduleSessionResize(); };
         _rdp.OnDisconnected += OnRdpDisconnected;
@@ -231,7 +234,11 @@ internal sealed class MainForm : Form
         var adv = _rdp.AdvancedSettings9;
         if (port.HasValue)
             adv.RDPPort = port.Value;
-        adv.RedirectClipboard = true;
+        adv.RedirectClipboard = _profile.RedirectClipboard;
+        adv.RedirectPrinters = _profile.RedirectPrinters;
+        // 0 = play on this computer, 2 = do not play.
+        adv.AudioRedirectionMode = _profile.RedirectAudio ? 0u : 2u;
+        adv.AudioCaptureRedirectionMode = _profile.RedirectAudio;
         adv.EnableCredSspSupport = true;
         adv.EnableAutoReconnect = true;
         adv.SmartSizing = false;

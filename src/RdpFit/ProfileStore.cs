@@ -7,6 +7,9 @@ internal sealed class Profile
     public string Name { get; set; } = "";
     public string Server { get; set; } = "";
     public string UserName { get; set; } = "";
+    public bool RedirectPrinters { get; set; }
+    public bool RedirectClipboard { get; set; } = true;
+    public bool RedirectAudio { get; set; }
 
     public override string ToString() =>
         string.IsNullOrWhiteSpace(Name) ? $"{UserName}@{Server}" : Name;
