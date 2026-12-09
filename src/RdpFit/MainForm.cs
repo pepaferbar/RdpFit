@@ -115,6 +115,9 @@ internal sealed class MainForm : Form
     {
         switch (m.Msg)
         {
+            case Native.WM_GETICON when m.WParam == (IntPtr)Native.ICON_SMALL2:
+                m.Result = Icon.Handle;
+                return;
             case Native.WM_NCCALCSIZE when m.WParam != IntPtr.Zero:
             {
                 // Keep only the caption: let Windows compute the client area, then push the

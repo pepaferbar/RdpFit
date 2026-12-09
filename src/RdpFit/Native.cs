@@ -5,12 +5,14 @@ namespace RdpFit;
 internal static class Native
 {
     public const int WM_NCCALCSIZE = 0x0083;
+    public const int WM_GETICON = 0x007F;
     public const int WM_SETTINGCHANGE = 0x001A;
     public const int WM_ENTERSIZEMOVE = 0x0231;
     public const int WM_EXITSIZEMOVE = 0x0232;
     public const int WM_DPICHANGED = 0x02E0;
     public const int SPI_SETWORKAREA = 0x002F;
     public const int WM_SYSCOMMAND = 0x0112;
+    public const int ICON_SMALL2 = 2;
     public const uint MF_STRING = 0x0000;
     public const uint MF_SEPARATOR = 0x0800;
 
