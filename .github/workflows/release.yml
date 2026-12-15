@@ -33,8 +33,8 @@ jobs:
         shell: pwsh
         run: |
           $version = $env:GITHUB_REF_NAME.Substring(1)
-          if ($version -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
-            throw "Release tag must use the vX.Y.Z format."
+          if ($version -notmatch '^\d+\.\d+\.\d+(\.\d+)?(-[0-9A-Za-z.-]+)?$') {
+            throw "Release tag must use vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH.REVISION."
           }
 
           dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --framework net6.0-windows --runtime win-x64 --self-contained false --output .\artifacts\net6 "-p:Version=$version"
