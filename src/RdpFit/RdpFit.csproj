@@ -2,7 +2,9 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net6.0-windows</TargetFramework>
+    <!-- Default is .NET 6; the release workflow also builds .NET 10 with -p:AppTargetFramework=net10.0-windows (restore ignores a plain -p:TargetFramework). -->
+    <AppTargetFramework Condition="'$(AppTargetFramework)' == ''">net6.0-windows</AppTargetFramework>
+    <TargetFramework>$(AppTargetFramework)</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>

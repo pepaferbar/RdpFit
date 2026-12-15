@@ -32,7 +32,7 @@ git tag v1.0.26349.853
 git push origin v1.0.26349.853
 ```
 
-K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Projekt cílí na .NET 6; verzi pro .NET 10 sestaví jen GitHub ze stejných zdrojů (`-p:TargetFramework=net10.0-windows`) a lokálně se neověřuje. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v balíčcích odpovídá tagu. Podpora .NET 6 od Microsoftu skončila, pro běžné používání proto doporučujeme balíček pro .NET 10.
+K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Projekt cílí na .NET 6; verzi pro .NET 10 sestaví jen GitHub ze stejných zdrojů (`-p:AppTargetFramework=net10.0-windows`) a lokálně se neověřuje. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v balíčcích odpovídá tagu. Podpora .NET 6 od Microsoftu skončila, pro běžné používání proto doporučujeme balíček pro .NET 10.
 
 ## Skupiny, připojení a hesla
 

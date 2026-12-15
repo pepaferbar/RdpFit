@@ -36,7 +36,7 @@ jobs:
           dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net6 "-p:Version=$version"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # The project targets .NET 6; the same sources are built once more for .NET 10 here.
-          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net10 "-p:Version=$version" "-p:TargetFramework=net10.0-windows"
+          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net10 "-p:Version=$version" "-p:AppTargetFramework=net10.0-windows"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           Compress-Archive -Path .\artifacts\net6\* -DestinationPath ".\RdpFit-net6-$env:GITHUB_REF_NAME.zip"
