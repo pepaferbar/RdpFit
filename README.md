@@ -13,15 +13,28 @@ Klient vzdálené plochy (mstscax ActiveX), jehož okno:
 
 ```powershell
 dotnet build
-dotnet run --project src\RdpFit
+dotnet run --project src\RdpFit --framework net10.0-windows
 ```
+
+Pro spuštění varianty pro .NET 6 použijte `--framework net6.0-windows`.
 
 Před sestavením zavřete běžící RdpFit (jinak nejde přepsat `RdpFit.exe`).
 
 Verze se zvětšuje s každým sestavením (`1.0.<rok><den v roce>.<hodina><minuta>`) a je vidět vlevo dole v okně připojení.
 
-Vyžaduje .NET 6 SDK (`net6.0-windows`). Interop knihovny v `lib\` jsou vygenerované příkazem
+Vyžaduje .NET 6 a .NET 10 SDK (`net6.0-windows` a `net10.0-windows`). Interop knihovny v `lib\` jsou vygenerované příkazem
 `AxImp.exe %windir%\System32\mstscax.dll` (Windows SDK, NETFX Tools).
+
+## GitHub build a vydání
+
+GitHub Actions sestaví oba cíle na Windows při každém pushi a pull requestu. Vydání vytvoříte pushnutím tagu ve tvaru `vX.Y.Z`:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v těchto balíčcích odpovídá tagu. Pro běžné používání doporučujeme .NET 10; podpora .NET 6 od Microsoftu skončila.
 
 ## Skupiny, připojení a hesla
 

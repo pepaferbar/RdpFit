@@ -1,0 +1,75 @@
+name: Build and release
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDKs
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            10.0.x
+
+      - name: Build both target frameworks
+        run: dotnet build .\RdpFit.sln --configuration Release
+
+      - name: Publish release packages
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          if ($version -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
+            throw "Release tag must use the vX.Y.Z format."
+          }
+
+          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --framework net6.0-windows --runtime win-x64 --self-contained false --output .\artifacts\net6 "-p:Version=$version"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --framework net10.0-windows --runtime win-x64 --self-contained false --output .\artifacts\net10 "-p:Version=$version"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Compress-Archive -Path .\artifacts\net6\* -DestinationPath ".\RdpFit-net6-$env:GITHUB_REF_NAME.zip"
+          Compress-Archive -Path .\artifacts\net10\* -DestinationPath ".\RdpFit-net10-$env:GITHUB_REF_NAME.zip"
+
+      - name: Upload release packages
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-packages
+          path: |
+            RdpFit-net6-${{ github.ref_name }}.zip
+            RdpFit-net10-${{ github.ref_name }}.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download release packages
+        uses: actions/download-artifact@v4
+        with:
+          name: release-packages
+          path: release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*.zip
+          generate_release_notes: true
