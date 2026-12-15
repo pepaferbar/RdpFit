@@ -16,8 +16,6 @@ dotnet build
 dotnet run --project src\RdpFit
 ```
 
-Release sestavení (výstup v `artifacts\net6`) vytvoří `build-net6.bat`.
-
 Před sestavením zavřete běžící RdpFit (jinak nejde přepsat `RdpFit.exe`).
 
 Verze se zvětšuje s každým sestavením (`1.0.<rok><den v roce>.<hodina><minuta>`) a je vidět vlevo dole v okně připojení.
