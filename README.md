@@ -27,11 +27,11 @@ Vyžaduje .NET 6 a .NET 10 SDK (`net6.0-windows` a `net10.0-windows`). Interop k
 
 ## GitHub build a vydání
 
-GitHub Actions sestaví oba cíle na Windows při každém pushi a pull requestu. Vydání vytvoříte pushnutím tagu odpovídajícího verzi aplikace (např. `v1.0.26349.901`):
+GitHub Actions sestaví oba cíle na Windows při každém pushi a pull requestu. Vydání vytvoříte pushnutím tagu odpovídajícího verzi aplikace (např. `v1.0.26349.853`):
 
 ```powershell
-git tag v1.0.26349.901
-git push origin v1.0.26349.901
+git tag v1.0.26349.853
+git push origin v1.0.26349.853
 ```
 
 K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v těchto balíčcích odpovídá tagu. Pro běžné používání doporučujeme .NET 10; podpora .NET 6 od Microsoftu skončila.
