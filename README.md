@@ -27,7 +27,7 @@ Vyžaduje .NET 6 a .NET 10 SDK (`net6.0-windows` a `net10.0-windows`). Interop k
 
 ## GitHub build a vydání
 
-GitHub Actions sestaví oba cíle na Windows při každém pushi a pull requestu. Vydání vytvoříte pushnutím tagu odpovídajícího verzi aplikace (např. `v1.0.26349.853`):
+GitHub Actions se spouští jen při pushnutí tagu `v*`. Sestaví oba cíle na Windows a vytvoří vydání. Tag odpovídá verzi aplikace (např. `v1.0.26349.853`):
 
 ```powershell
 git tag v1.0.26349.853
