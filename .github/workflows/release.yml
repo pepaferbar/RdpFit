@@ -22,7 +22,7 @@ jobs:
             6.0.x
             10.0.x
 
-      - name: Build both target frameworks
+      - name: Build
         run: dotnet build .\RdpFit.sln --configuration Release
 
       - name: Publish release packages
@@ -33,9 +33,10 @@ jobs:
             throw "Release tag must use vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH.REVISION."
           }
 
-          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --framework net6.0-windows --runtime win-x64 --self-contained false --output .\artifacts\net6 "-p:Version=$version"
+          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net6 "-p:Version=$version"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --framework net10.0-windows --runtime win-x64 --self-contained false --output .\artifacts\net10 "-p:Version=$version"
+          # The project targets .NET 6; the same sources are built once more for .NET 10 here.
+          dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net10 "-p:Version=$version" "-p:TargetFramework=net10.0-windows"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           Compress-Archive -Path .\artifacts\net6\* -DestinationPath ".\RdpFit-net6-$env:GITHUB_REF_NAME.zip"

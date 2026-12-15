@@ -13,28 +13,28 @@ Klient vzdálené plochy (mstscax ActiveX), jehož okno:
 
 ```powershell
 dotnet build
-dotnet run --project src\RdpFit --framework net10.0-windows
+dotnet run --project src\RdpFit
 ```
 
-Pro spuštění varianty pro .NET 6 použijte `--framework net6.0-windows`.
+Release sestavení (výstup v `artifacts\net6`) vytvoří `build-net6.bat`.
 
 Před sestavením zavřete běžící RdpFit (jinak nejde přepsat `RdpFit.exe`).
 
 Verze se zvětšuje s každým sestavením (`1.0.<rok><den v roce>.<hodina><minuta>`) a je vidět vlevo dole v okně připojení.
 
-Vyžaduje .NET 6 a .NET 10 SDK (`net6.0-windows` a `net10.0-windows`). Interop knihovny v `lib\` jsou vygenerované příkazem
+Vyžaduje .NET 6 SDK (`net6.0-windows`). Interop knihovny v `lib\` jsou vygenerované příkazem
 `AxImp.exe %windir%\System32\mstscax.dll` (Windows SDK, NETFX Tools).
 
 ## GitHub build a vydání
 
-GitHub Actions se spouští jen při pushnutí tagu `v*`. Sestaví oba cíle na Windows a vytvoří vydání. Tag odpovídá verzi aplikace (např. `v1.0.26349.853`):
+GitHub Actions se spouští jen při pushnutí tagu `v*`. Sestaví aplikaci na Windows pro .NET 6 a .NET 10 a vytvoří vydání. Tag odpovídá verzi aplikace (např. `v1.0.26349.853`):
 
 ```powershell
 git tag v1.0.26349.853
 git push origin v1.0.26349.853
 ```
 
-K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v těchto balíčcích odpovídá tagu. Pro běžné používání doporučujeme .NET 10; podpora .NET 6 od Microsoftu skončila.
+K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Projekt cílí na .NET 6; verzi pro .NET 10 sestaví jen GitHub ze stejných zdrojů (`-p:TargetFramework=net10.0-windows`) a lokálně se neověřuje. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v balíčcích odpovídá tagu. Podpora .NET 6 od Microsoftu skončila, pro běžné používání proto doporučujeme balíček pro .NET 10.
 
 ## Skupiny, připojení a hesla
 
