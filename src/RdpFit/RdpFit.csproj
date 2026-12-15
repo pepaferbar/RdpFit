@@ -29,4 +29,9 @@
     </Reference>
   </ItemGroup>
 
+  <!-- Used by the release workflow so that the tag and the build carry exactly the version formula above. -->
+  <Target Name="PrintVersion">
+    <Message Importance="high" Text="$(Version)" />
+  </Target>
+
 </Project>

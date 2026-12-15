@@ -1,9 +1,7 @@
 name: Build and release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,6 +9,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,16 +22,27 @@ jobs:
             6.0.x
             10.0.x
 
+      # The version formula lives in RdpFit.csproj and uses local time; the runner is switched to Czech time so it matches local builds.
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          tzutil /s "Central Europe Standard Time"
+          $version = (dotnet msbuild .\src\RdpFit\RdpFit.csproj -t:PrintVersion -nologo -v:m | Select-Object -Last 1).Trim()
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+            throw "Could not determine the version (got '$version')."
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
       - name: Build
         run: dotnet build .\RdpFit.sln --configuration Release
 
       - name: Publish release packages
         shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          $version = $env:GITHUB_REF_NAME.Substring(1)
-          if ($version -notmatch '^\d+\.\d+\.\d+(\.\d+)?(-[0-9A-Za-z.-]+)?$') {
-            throw "Release tag must use vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH.REVISION."
-          }
+          $version = $env:VERSION
 
           dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net6 "-p:Version=$version"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -39,16 +50,16 @@ jobs:
           dotnet publish .\src\RdpFit\RdpFit.csproj --configuration Release --runtime win-x64 --self-contained false --output .\artifacts\net10 "-p:Version=$version" "-p:AppTargetFramework=net10.0-windows"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          Compress-Archive -Path .\artifacts\net6\* -DestinationPath ".\RdpFit-net6-$env:GITHUB_REF_NAME.zip"
-          Compress-Archive -Path .\artifacts\net10\* -DestinationPath ".\RdpFit-net10-$env:GITHUB_REF_NAME.zip"
+          Compress-Archive -Path .\artifacts\net6\* -DestinationPath ".\RdpFit-net6-v$version.zip"
+          Compress-Archive -Path .\artifacts\net10\* -DestinationPath ".\RdpFit-net10-v$version.zip"
 
       - name: Upload release packages
         uses: actions/upload-artifact@v4
         with:
           name: release-packages
           path: |
-            RdpFit-net6-${{ github.ref_name }}.zip
-            RdpFit-net10-${{ github.ref_name }}.zip
+            RdpFit-net6-v${{ steps.version.outputs.version }}.zip
+            RdpFit-net10-v${{ steps.version.outputs.version }}.zip
           if-no-files-found: error
 
   release:
@@ -66,5 +77,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ needs.build.outputs.version }}
+          target_commitish: ${{ github.sha }}
           files: release-assets/*.zip
           generate_release_notes: true

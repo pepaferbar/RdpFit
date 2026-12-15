@@ -25,12 +25,7 @@ Vyžaduje .NET 6 SDK (`net6.0-windows`). Interop knihovny v `lib\` jsou vygenero
 
 ## GitHub build a vydání
 
-GitHub Actions se spouští jen při pushnutí tagu `v*`. Sestaví aplikaci na Windows pro .NET 6 a .NET 10 a vytvoří vydání. Tag odpovídá verzi aplikace (např. `v1.0.26349.853`):
-
-```powershell
-git tag v1.0.26349.853
-git push origin v1.0.26349.853
-```
+GitHub Actions se spouští ručně (GitHub → Actions → *Build and release* → *Run workflow*) nebo příkazem `gh workflow run release.yml`. Sestaví aplikaci na Windows pro .NET 6 a .NET 10, verzi vezme z `RdpFit.csproj` (v českém čase), sám vytvoří tag `v<verze>` (např. `v1.0.26349.1004`) a vydání. Tag se tedy nevytváří ručně.
 
 K tagu vznikne GitHub Release se ZIPy pro .NET 6 a .NET 10. Projekt cílí na .NET 6; verzi pro .NET 10 sestaví jen GitHub ze stejných zdrojů (`-p:AppTargetFramework=net10.0-windows`) a lokálně se neověřuje. Jsou to framework-dependent balíčky pro Windows x64, takže cílový počítač musí mít nainstalovaný odpovídající .NET Desktop Runtime. Verze aplikace v balíčcích odpovídá tagu. Podpora .NET 6 od Microsoftu skončila, pro běžné používání proto doporučujeme balíček pro .NET 10.
 
