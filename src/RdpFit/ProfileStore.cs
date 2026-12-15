@@ -69,7 +69,7 @@ internal sealed class ServerEntry
         get
         {
             var address = Address.Length == 0 ? "bez adresy" : Address;
-            return string.IsNullOrWhiteSpace(Name) ? address : $"{Name} ({address})";
+            return string.IsNullOrWhiteSpace(Name) ? address : $"{Name} - {address}";
         }
     }
 
