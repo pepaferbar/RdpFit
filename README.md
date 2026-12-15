@@ -70,3 +70,7 @@ a připojí se rovnou, bez dialogu. Seznam se obnoví při každé změně; zapi
 
 - Dynamická změna rozlišení vyžaduje server Windows 8.1 / Server 2012 R2 nebo novější.
 - Klávesové zkratky Windows (Win, Alt+Tab) zůstávají na lokálním počítači.
+
+## Licence
+
+MIT, viz [LICENSE](LICENSE).
